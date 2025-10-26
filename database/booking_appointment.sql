@@ -46,18 +46,3 @@ CREATE INDEX idx_user_id ON customer(user_id);
 CREATE INDEX idx_appointment_date ON customer(appointment_date);
 CREATE INDEX idx_status ON customer(status);
 
--- Add some sample service types (optional)
-CREATE TABLE IF NOT EXISTS service_types (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Insert some sample service types
-INSERT INTO service_types (name, description) VALUES
-('General Consultation', 'Initial consultation for general health concerns'),
-('Follow-up Visit', 'Follow-up appointment for existing conditions'),
-('Specialist Consultation', 'Consultation with a specialist doctor'),
-('Medical Certificate', 'Issuance of medical certificates'),
-('Laboratory Tests', 'Various laboratory tests and diagnostics');

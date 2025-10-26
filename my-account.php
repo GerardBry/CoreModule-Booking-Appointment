@@ -52,44 +52,58 @@ $user = $result->fetch_assoc();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Account - ENNO</title>
-    <link rel="stylesheet" href="css/user/my-account.css">
+    <link rel="stylesheet" href="cssnew/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
 <body>
-    <div class="container">
-        <a href="index.php" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
-        <h1>My Account</h1>
+    <div class="my-account-container">
+        <div class="account-content">
+            <div class="account-header">
+                <a href="index.php" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                <h1>My Account</h1>
+            </div>
 
-        <?php echo $message; ?>
+            <div class="account-sections">
+                <?php echo $message; ?>
 
-        <div class="user-info">
-            <h2 class="section-title">Profile Information</h2>
-            <p><strong>Username:</strong> <?php echo htmlspecialchars($user['user_name']); ?></p>
-            <p><strong>Email:</strong> <?php echo htmlspecialchars($user['email']); ?></p>
-        </div>
-
-        <div class="password-section">
-            <h2 class="section-title">Change Password</h2>
-            <form method="POST">
-                <div class="form-group">
-                    <label for="current_password">Current Password</label>
-                    <input type="password" id="current_password" name="current_password" required>
+                <div class="account-section">
+                    <h2>Profile Information</h2>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <strong>Username</strong>
+                            <p><?php echo htmlspecialchars($user['user_name']); ?></p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Email</strong>
+                            <p><?php echo htmlspecialchars($user['email']); ?></p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="new_password">New Password</label>
-                    <input type="password" id="new_password" name="new_password" required>
-                </div>
+                <div class="account-section">
+                    <h2>Change Password</h2>
+                    <form method="POST" class="password-form">
+                        <div class="form-group">
+                            <label for="current_password">Current Password</label>
+                            <input type="password" id="current_password" name="current_password" required>
+                        </div>
 
-                <div class="form-group">
-                    <label for="confirm_password">Confirm New Password</label>
-                    <input type="password" id="confirm_password" name="confirm_password" required>
-                </div>
+                        <div class="form-group">
+                            <label for="new_password">New Password</label>
+                            <input type="password" id="new_password" name="new_password" required>
+                        </div>
 
-                <button type="submit" name="update_password" class="submit-btn">Update Password</button>
-            </form>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm New Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" required>
+                        </div>
+
+                        <button type="submit" name="update_password" class="submit-btn">Update Password</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 </body>

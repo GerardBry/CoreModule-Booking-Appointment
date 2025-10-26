@@ -36,66 +36,112 @@ if (isset($_POST["submit"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book an Appointment</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cssnew/booking_new.css">
+    
 </head>
 <body>
     <div class="booking-container">
-        <h1>Book an Appointment</h1>
-        <form id="appointmentForm" action="" method="POST">
-            <div class="form-group">
-                <label for="firstName">First Name:</label>
-                <input type="text" id="firstName" name="firstName" required>
+        <div class="booking-sidebar">
+            <div class="booking-header">
+                <h1>Schedule Your Service</h1>
+                <p>Book your appointment with our expert team for professional technical services</p>
+            </div>
+            <div class="booking-steps">
+                <div class="step-item active">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Personal Information</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Choose Service</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Select Date & Time</div>
+                </div>
+            </div>
+        </div>
+        <div class="booking-main">
+            <form id="appointmentForm" action="" method="POST">
+            <div class="form-section">
+                <h3>Personal Information</h3>
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" class="form-control" required placeholder="Enter your first name">
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" class="form-control" required placeholder="Enter your last name">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" class="form-control" rows="3" required placeholder="Enter your complete address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" required placeholder="Enter your phone number">
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="lastName">Last Name:</label>
-                <input type="text" id="lastName" name="lastName" required>
+            <div class="form-section">
+                <h3>Service Selection</h3>
+                <div class="service-cards">
+                    <div class="service-card" data-service="Egg Hatching">
+                        <i class="fas fa-egg"></i>
+                        <h4>Egg Hatching</h4>
+                        <p>Professional egg hatching services</p>
+                    </div>
+                    <div class="service-card" data-service="Calibration">
+                        <i class="fas fa-tools"></i>
+                        <h4>Calibration</h4>
+                        <p>Precision calibration services</p>
+                    </div>
+                    <div class="service-card" data-service="Repair">
+                        <i class="fas fa-wrench"></i>
+                        <h4>Repair</h4>
+                        <p>Expert repair services</p>
+                    </div>
+                </div>
+                <input type="hidden" id="service" name="service" required>
             </div>
 
-            <div class="form-group">
-                <label for="address">Address:</label>
-                <textarea id="address" name="address" rows="3" required></textarea>
+            <div class="form-section">
+                <h3>Appointment Details</h3>
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="date" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Preferred Time</label>
+                    <select id="time" name="time" class="form-control" required>
+                        <option value="">Select time</option>
+                        <option value="AM">Morning (AM)</option>
+                        <option value="PM">Afternoon (PM)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentType">Appointment Type</label>
+                    <select id="appointmentType" name="appointmentType" class="form-control" required>
+                        <option value="">Select appointment type</option>
+                        <option value="inhouse">In-house Service</option>
+                        <option value="home-service">Home Service</option>
+                    </select>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="phone">Phone Number:</label>
-                <input type="tel" id="phone" name="phone" required>
+            <div class="form-submit">
+                <button type="submit" name="submit" id="submitBtn" class="submit-button">
+                    <span>Book Appointment</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
             </div>
-
-            <div class="form-group">
-                <label for="date">Date:</label>
-                <input type="date" id="date" name="date" required>
-            </div>
-
-            <div class="form-group">
-                <label for="time">Time:</label>
-                <select id="time" name="time" required>
-                    <option value="">Select time</option>
-                    <option value="AM">AM</option>
-                    <option value="PM">PM</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="service">Service Type:</label>
-                <select id="service" name="service" required>
-                    <option value="">Select a service</option>
-                    <option value="Egg Hatching">Egg Hatching</option>
-                    <option value="Calibration">Calibration</option>
-                    <option value="Repair">Repair</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="appointmentType">Appointment Type:</label>
-                <select id="appointmentType" name="appointmentType" required>
-                    <option value="">Select appointment type</option>
-                    <option value="inhouse">In-house</option>
-                    <option value="home-service">Home Service</option>
-                </select>
-            </div>
-
-            <input class="button" type="submit" value="Book Appointment" name="submit" id="submitBtn">
         </form>
     </div>
 </body>
